@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"> 
+
+<head>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="نهتم بحيوانك">
+<meta name="keywords" content="كل ما يلزم حيوانك">
+<meta name="author" content="saja">
+
+<title>الصفحه الرئيسيه</title>
+
+<style>
+
+body{
+font-family: 'Cairo', sans-serif;
+margin:0;
+padding:0;
+text-align:center;
+}
+
+header{
+background:#f5f5f5;
+padding:15px;
+}
+
+nav a{
+margin:10px;
+text-decoration:none;
+font-weight:bold;
+color:black;
+}
+
+/* السلايدر */
+
+.slideshow-container img{
+width:300px;
+margin:10px;
+border-radius:10px;
+display:none; /* مهم جدا لإخفاء الصور قبل التشغيل */
+}
+
+/* ازرار التكبير والتصغير */
+
+.zoom-buttons{
+position:fixed;
+top:10px;
+left:10px;
+}
+
+.zoom-buttons button{
+padding:10px 15px;
+margin:4px;
+font-size:10px;
+cursor:pointer;
+border:none;
+border-radius:8px;
+background:#4CAF50;
+color:white;
+}
+
+.zoom-buttons button:hover{
+background:#45a049;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ازرار التكبير والتصغير -->
+
+<div class="zoom-buttons">
+<button onclick="zoomIn()">+</button><br>
+<button onclick="zoomOut()">-</button>
+</div>
+
+<header>
+
+<nav>
+
+<a href="room.html">خدمات التي نقدمها</a>
+<a href="about.html">البكجات</a>
+<a href="boking.html">صفحه الحجز</a>
+<a href="stcs.html">معلومات الاتصال</a>
+
+</nav>
+
+</header>
+
+<h1>Loving Homes</h1>
+
+<p>
+في قلب المدينة، يطلّ فندق رعاية الكلاب كواحة من الراحة والحنان لأصدقائنا الأوفياء. هنا يجد كل كلب مساحة آمنة مليئة بالحب والاهتمام، حيث تُقدَّم لهم وجبات صحية، وأماكن نوم مريحة، وأنشطة ممتعة تُشعرهم بالسعادة والانتماء. فريق متخصص من المربين والأطباء يهتم بأدق التفاصيل، من النظافة إلى الترفيه، ليضمن أن يقضي كل ضيف وقتًا مليئًا بالطمأنينة والمرح. إنه ليس مجرد فندق، بل بيت ثانٍ ينبض بالدفء والوفاء.
+</p>
+
+<hr>
+
+<!-- السلايدر -->
+
+<div class="slideshow-container">
+
+<img src="كلاب.webp" alt="كلاب">
+<img src="كلاب2.avif" alt="كلاب2">
+<img src="كلاب3.jpg" alt="كلاب3">
+
+</div>
+
+<br><br>
+
+<iframe 
+src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d944655.1823773517!2d113.47994635276287!3d22.351389419521244!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3403e2eda332980f%3A0xf08ab3badbeac97c!2sHong%20Kong!5e0!3m2!1sen!2sjo!4v1772530108064!5m2!1sen!2sjo"
+width="600" 
+height="450" 
+style="border:0;" 
+allowfullscreen="" 
+loading="lazy">
+</iframe>
+
+<footer>
+<br>
+</footer>
+
+<script>
+
+/* سلايدر الصور */
+
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slideshow-container img");
+
+function showSlide(){
+
+// إخفاء جميع الصور
+slides.forEach((img) => {
+    img.style.display = "none";
+});
+
+// الانتقال للصورة التالية
+currentSlide++;
+
+if(currentSlide > slides.length){
+    currentSlide = 1;
+}
+
+// عرض الصورة الحالية
+slides[currentSlide - 1].style.display = "block";
+
+// تغيير الصورة كل 2 ثانية
+setTimeout(showSlide, 2000);
+
+}
+
+// تشغيل السلايدر
+showSlide();
+
+
+/* تكبير وتصغير الصفحة */
+
+let zoomLevel = 1;
+
+function zoomIn(){
+zoomLevel += 0.1;
+document.body.style.transform = "scale(" + zoomLevel + ")";
+document.body.style.transformOrigin = "top center";
+}
+
+function zoomOut(){
+zoomLevel -= 0.1;
+document.body.style.transform = "scale(" + zoomLevel + ")";
+document.body.style.transformOrigin = "top center";
+}
+
+</script>
+
+</body>
+</html>

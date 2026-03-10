@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"> 
+<head>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="هذا الموقع لفندق جذاب و مريح">
+<meta name="keywords" content="مريح،ساحر،جذاب،استجمام">
+<meta name="author" content="saja">
+
+<title>اعرف عنا</title>
+
+<style>
+
+body{
+font-family:'Cairo',sans-serif;
+text-align:center;
+margin:0;
+padding:0;
+}
+
+header{
+background:#f3f3f3;
+padding:15px;
+}
+
+nav a{
+margin:10px;
+text-decoration:none;
+font-weight:bold;
+color:black;
+}
+
+/* ازرار التكبير والتصغير */
+
+.zoom-buttons{
+position:fixed;
+top:10px;
+left:10px;
+}
+
+.zoom-buttons button{
+padding:10px 15px;
+font-size:10px;
+margin:4px;
+cursor:pointer;
+border:none;
+border-radius:8px;
+background:#4CAF50;
+color:white;
+}
+
+.zoom-buttons button:hover{
+background:#45a049;
+}
+
+.package{
+list-style:none;
+padding:0;
+}
+
+.package li{
+margin:6px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ازرار التكبير والتصغير -->
+
+<div class="zoom-buttons">
+<button onclick="zoomIn()">+</button><br>
+<button onclick="zoomOut()">-</button>
+</div>
+
+<header>
+
+<nav>
+<a href="room.html">خدمات التي نقدمها</a>
+<a href="about.html">البكيجات</a>
+<a href="boking.html">صفحه الحجز</a>
+<a href="stcs.html">معلومات الاتصال</a>
+</nav>
+
+</header>
+
+<h2>المميزة</h2>
+<ul class="package">
+<li>المشي اربع مرات / ممارسة اربعة انشطة يوميا</li>
+<li>مساحة عشب خاصة</li>
+<li>تحديثات وصور يومية</li>
+<li>مكافآت حسب الاتفاق مع صاحب الحيوان الاليف</li>
+<li>بسعر 10$</li>
+</ul>
+
+<h2>كلاسيكي</h2>
+<ul class="package">
+<li>المشي ثلاث مرات / ممارسة ثلاثة انشطة يوميا</li>
+<li>حظيرة لعب داخلية</li>
+<li>منطقة للاسترخاء</li>
+<li>جلسة حلاقة وتنظيف</li>
+<li>بسعر 5$</li>
+</ul>
+
+<h2>اليوم</h2>
+<ul class="package">
+<li>المشي مرتين باليوم</li>
+<li>منطقة لعب خارجية</li>
+<li>مسار الرشاقة</li>
+<li>حفر حفرة في الرمال</li>
+<li>بسعر 3$</li>
+</ul>
+
+<script>
+
+let zoomLevel = 1;
+
+function zoomIn(){
+zoomLevel += 0.1;
+document.body.style.transform = "scale(" + zoomLevel + ")";
+document.body.style.transformOrigin = "top center";
+}
+
+function zoomOut(){
+zoomLevel -= 0.1;
+document.body.style.transform = "scale(" + zoomLevel + ")";
+document.body.style.transformOrigin = "top center";
+}
+
+</script>
+
+</body>
+</html>
